@@ -62,15 +62,7 @@ Page({
           const due = todos[key]["due"];
 
           if (due !== "") {
-            const dueObject = new Date(due);
-
-            let dueString = "";
-
-            if (dueObject.getHours() === 0 && dueObject.getMinutes() === 0) {
-              dueString = dueObject.toLocaleDateString("de-DE");
-            } else {
-              dueString = dueObject.toLocaleString("de-DE");
-            }
+            const dueString = this.convertTime(due);
 
             yPos += 50;
             createWidget(widget.TEXT, {
@@ -94,7 +86,7 @@ Page({
   },
 
   convertTime(timestamp) {
-    var a = new Date(timestamp * 1000);
+    var a = new Date(timestamp);
     var today = new Date();
     var yesterday = new Date(Date.now() - 86400000);
     var months = [
