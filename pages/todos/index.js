@@ -56,13 +56,23 @@ Page({
             align_v: align.CENTER_V,
             text_size: px(32),
             color: 0xffffff,
-            text: key,
+            text: todos[key]["title"],
           });
 
           const due = todos[key]["due"];
 
           if (due !== "") {
-            yPos += 30;
+            const dueObject = new Date(due);
+
+            let dueString = "";
+
+            if (dueObject.getHours() === 0 && dueObject.getMinutes() === 0) {
+              dueString = dueObject.toLocaleDateString("de-DE");
+            } else {
+              dueString = dueObject.toLocaleString("de-DE");
+            }
+
+            yPos += 50;
             createWidget(widget.TEXT, {
               x: 0,
               y: px(yPos),
@@ -72,7 +82,7 @@ Page({
               align_v: align.CENTER_V,
               text_size: px(24),
               color: 0xffffff,
-              text: "Due: " + new Date(due).toDateString(),
+              text: "Due: " + dueString,
             });
           }
 

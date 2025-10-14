@@ -33,7 +33,6 @@ Page({
         method: "GET_LIST",
       })
       .then((data) => {
-        vis.log("data received");
         const statusSuccess = data["success"];
         if (!statusSuccess) {
           return;
