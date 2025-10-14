@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@silver-zepp/vis-log": "^1.5.3",
+    "@zeppos/zml": "^0.0.41"
+  }
+}
